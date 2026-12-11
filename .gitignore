@@ -1,0 +1,12 @@
+# Original authors' data repository (not redistributed here)
+bird_repo/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Operating-system files
+.DS_Store
+Thumbs.db

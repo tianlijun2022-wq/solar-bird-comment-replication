@@ -44,7 +44,16 @@ YEARS = list(range(2014, 2024))
 CMAP = plt.cm.viridis(np.linspace(0.05, 0.9, len(YEARS)))
 
 WS = Path(__file__).resolve().parent
-base = WS / 'bird_repo/China-s-solar-expansion-policy-reduces-bird-diversity-main/DATA/DATA'
+repo = WS / 'bird_repo/China-s-solar-expansion-policy-reduces-bird-diversity-main'
+# Accept both the original layout (DATA/*.dta) and a nested layout produced
+# by some extraction settings (DATA/DATA/*.dta).
+candidates = [repo / 'DATA', repo / 'DATA' / 'DATA']
+base = next((p for p in candidates if (p / 'Bird.dta').exists()), None)
+if base is None:
+    expected = ' or '.join(str(p) for p in candidates)
+    raise FileNotFoundError(
+        f'Original data not found. Extract DATA.rar so that Bird.dta is in: {expected}'
+    )
 
 def norm_cdf(x):
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))

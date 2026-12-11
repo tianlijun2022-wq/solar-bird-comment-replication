@@ -29,21 +29,32 @@ git clone https://github.com/tianlijun2022-wq/solar-bird-comment-replication.git
 cd solar-bird-comment-replication
 ```
 
-### 2. Obtain the original data in the expected directory
+### 2. Obtain and extract the original data
 
-Run the following command from the repository root:
+From this repository's root, clone the **original authors'** repository into the expected subdirectory:
 
 ```bash
 git clone https://github.com/jianke22/China-s-solar-expansion-policy-reduces-bird-diversity.git bird_repo/China-s-solar-expansion-policy-reduces-bird-diversity-main
 ```
 
-The script expects the data files at:
+The original repository stores the datasets in `DATA.rar`; cloning alone does not create the `.dta` files. Extract that archive into the original repository directory. The recommended resulting layout is:
 
 ```text
-bird_repo/China-s-solar-expansion-policy-reduces-bird-diversity-main/DATA/DATA/
+bird_repo/China-s-solar-expansion-policy-reduces-bird-diversity-main/DATA/Bird.dta
+bird_repo/China-s-solar-expansion-policy-reduces-bird-diversity-main/DATA/BTN.dta
+bird_repo/China-s-solar-expansion-policy-reduces-bird-diversity-main/DATA/PI.dta
 ```
 
-That directory should contain `Bird.dta`, `BTN.dta`, `PI.dta`, `Climate.dta`, `PD.dta`, `air.dta`, `TD.dta`, and `baseline.dta`.
+The data directory should also contain `Climate.dta`, `PD.dta`, `air.dta`, `TD.dta`, and `baseline.dta`.
+
+Some extraction settings create an additional nested directory. The script therefore accepts either of these layouts:
+
+```text
+.../DATA/Bird.dta                 # recommended
+.../DATA/DATA/Bird.dta            # also accepted
+```
+
+If neither layout contains `Bird.dta`, the script stops with a descriptive `FileNotFoundError` instead of silently using an incorrect path.
 
 The `bird_repo/` directory is excluded by `.gitignore`, so the original data will not accidentally be committed to this repository.
 
